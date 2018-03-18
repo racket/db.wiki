@@ -53,3 +53,5 @@ Now the following works:
 
 Issue: cannot connect with ODBC DSN
 - fix? : http://dbtricks.com/?p=55
+- The `odbc.ini` field corresponding to "TNS Service Name" is apparently `ServerName`
+  - https://stackoverflow.com/questions/30537722/how-do-you-configure-unix-odbc-on-a-linux-server
