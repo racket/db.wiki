@@ -55,3 +55,12 @@ Issue: cannot connect with ODBC DSN
 - fix? : http://dbtricks.com/?p=55
 - The `odbc.ini` field corresponding to "TNS Service Name" is apparently `ServerName`
   - https://stackoverflow.com/questions/30537722/how-do-you-configure-unix-odbc-on-a-linux-server
+  - https://stackoverflow.com/questions/36499998/connecting-oracle-with-unixodbc-tnsnet-service-name-is-incorrectly-specified
+  - https://gerardnico.com/db/oracle/odbc_linux
+
+Issue: tests fail with "[unixODBC][Oracle][ODBC][Ora]ORA-12516: TNS:listener could not find available handler with matching protocol stack"
+- symptom of too many concurrent connections: https://community.oracle.com/thread/362226
+- fix: increase processes; see http://oraegy.blogspot.cz/2012/11/how-to-increase-processes.html
+
+Issue: `(prepare c "select time '12:34:56' as thing from dual")` raises error: "bytes->string/utf-8: ending index is out of range; ending index: 11040..."
+- `SQLDescribeCol` returns garbage size for column name
