@@ -1,0 +1,4 @@
+# ODBC Oracle Notes
+
+## Setup
+
