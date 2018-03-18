@@ -33,3 +33,23 @@ Failed because of X11 issues.
 Reference
 - https://www.howtoforge.com/tutorial/how-to-install-oracle-database-12c-on-centos-7/
 - https://danielwestermann.com/2013/08/11/a-simple-script-to-automate-the-oracle-12c-setup/
+
+## ODBC Configuration
+
+References:
+- Client libs: http://www.oracle.com/technetwork/topics/linuxx86-64soft-092277.html
+- ODBC: http://www.oracle.com/technetwork/database/features/oci/odbc-ic-releasenotes-094306.html
+
+Issue: cannot load driver library
+- error: `odbc-connect: [unixODBC][Driver Manager]Can't open lib '/usr/lib/oracle/11.2/client64/lib/libsqora.so.11.1' : file not found`; but it's there!
+- discovered not executable, made executable, still didn't work
+- searched: https://community.oracle.com/thread/2594875, https://www.centos.org/forums/viewtopic.php?t=58056
+- unixODBC pkg doesn't provide `/usr/lib64/libodbcinst.so.1` (it provides `.so.2`); so create soft link; fixed!
+
+Now the following works:
+- `(odbc-driver-connect "DRIVER=Oracle11g;DBQ=localhost:1521/XE;UID=ryan;PWD=XXXX")`
+- refs: https://stackoverflow.com/questions/11098289/, https://github.com/mkleehammer/pyodbc/wiki/Connecting-to-Oracle-from-RHEL-or-Centos
+- but how to set up a DSN?
+
+Issue: cannot connect with ODBC DSN
+- fix? : http://dbtricks.com/?p=55
