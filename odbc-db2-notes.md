@@ -40,3 +40,14 @@ Other references:
 - https://docs.microsoft.com/en-us/sql/odbc/reference/appendixes/overriding-default-leading-and-seconds-precision-for-interval-data-types
 - https://docs.microsoft.com/en-us/sql/odbc/reference/syntax/sqlsetdescfield-function
 - https://www.ibm.com/support/knowledgecenter/en/SSEPGG_10.5.0/com.ibm.db2.luw.apdv.cli.doc/doc/r0000651.html
+
+### Decimals
+> (query-list c "select cast(d as varchar(20)) from foon")
+'("1.23456" "100.00000")
+
+When retrieved as `SQL_C_BINARY`, decimals are translated to scaled integers like this:
+
+      1.23456    #x 00 00 01 23 45 6c    -- ie, one digit per nibble
+    100.00000    #x 00 01 00 00 00 0c    --     final sign nibble: c positive, d negative
+
+Or could just use `SQL_C_CHAR`, but does it depend on locale? (Doesn't in my tests...)
