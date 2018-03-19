@@ -41,6 +41,14 @@ Other references:
 - https://docs.microsoft.com/en-us/sql/odbc/reference/syntax/sqlsetdescfield-function
 - https://www.ibm.com/support/knowledgecenter/en/SSEPGG_10.5.0/com.ibm.db2.luw.apdv.cli.doc/doc/r0000651.html
 
+Decimals
+- https://www.ibm.com/support/knowledgecenter/en/SSEPEK_10.0.0/intro/src/tpc/db2z_numericdatatypes.html
+- https://www.ibm.com/support/knowledgecenter/en/SSEPEK_11.0.0/odbc/src/tpc/db2z_csql.html
+- https://www.ibm.com/support/knowledgecenter/en/SSEPEK_11.0.0/odbc/src/tpc/db2z_odbcdecfloatexample.html
+- https://www.ibm.com/support/knowledgecenter/en/SSEPEK_11.0.0/odbc/src/tpc/db2z_numcsq.html
+- https://www.ibm.com/support/knowledgecenter/en/SSEPEK_12.0.0/odbc/src/tpc/db2z_numsqc.html
+- https://www.ibm.com/support/knowledgecenter/en/SSEPEK_11.0.0/odbc/src/tpc/db2z_dtacnv.html
+
 ### Decimals
 > (query-list c "select cast(d as varchar(20)) from foon")
 '("1.23456" "100.00000")
