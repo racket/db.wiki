@@ -64,12 +64,17 @@ Issue: tests fail with "[unixODBC][Oracle][ODBC][Ora]ORA-12516: TNS:listener cou
 - symptom of too many concurrent connections: https://community.oracle.com/thread/362226
 - fix: increase processes; see http://oraegy.blogspot.cz/2012/11/how-to-increase-processes.html
 
+## Issues
+
 Issue: `(prepare c "select time '12:34:56' as thing from dual")` raises error: "bytes->string/utf-8: ending index is out of range; ending index: 11040..."
 - `SQLDescribeCol` returns garbage size for column name
 
 Issue: some tests fail because Oracle sometimes converts Integer (values/fields) to Decimal
 - https://stackoverflow.com/questions/24023318/oracle-returns-decimal-for-a-certain-number4-column
 - https://stackoverflow.com/questions/1801608/select-1-from-in-oracle-returns-a-decimal-type
+
+Issue: numeric roundtrip test fails because parameter sent as `SQL_C_DOUBLE`.
+- FIXME: add option to send exact as numeric (if exact? if ...?)
 
 Issue: sometimes quitting interactive racket hangs when connection is open
 - the following interactions seem to reliably produce a hang-on-exit:
@@ -95,3 +100,5 @@ Issue: sometimes quitting interactive racket hangs when connection is open
 ## Notes
 
 No parameter types (`unknown`)
+
+Fetching `DECIMAL/NUMERIC` fields works using `SQL_ARD_TYPE`.
