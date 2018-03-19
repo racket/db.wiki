@@ -91,3 +91,7 @@ Issue: sometimes quitting interactive racket hangs when connection is open
       #5  0x00007f0725a24d12 in __do_global_dtors_aux ()   from /usr/lib/oracle/11.2/client64/lib/libsqora.so.11.1
       #6  0x00007fffa665c480 in ?? () 
       #7  0x00007f0725a8cdb1 in _fini ()   from /usr/lib/oracle/11.2/client64/lib/libsqora.so.11.1
+
+## Notes
+
+No parameter types (`unknown`)
