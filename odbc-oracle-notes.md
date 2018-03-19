@@ -26,6 +26,7 @@ Misc other links:
 - http://www.oracle.com/technetwork/developer-tools/apex/documentation/doc-093691.html
 - https://docs.oracle.com/cd/E17781_01/admin.112/e18585/toc.htm#XEGSG101
 - http://www.oracle.com/webfolder/technetwork/tutorials/obe/db/11g/r1/prod/install/dbinst/dbinst.htm
+- https://docs.oracle.com/cd/E18283_01/server.112/e10839/app_odbc.htm
 
 ## Setup 12c
 
@@ -65,3 +66,24 @@ Issue: tests fail with "[unixODBC][Oracle][ODBC][Ora]ORA-12516: TNS:listener cou
 
 Issue: `(prepare c "select time '12:34:56' as thing from dual")` raises error: "bytes->string/utf-8: ending index is out of range; ending index: 11040..."
 - `SQLDescribeCol` returns garbage size for column name
+
+Issue: sometimes quitting interactive racket hangs when connection is open
+- the following interactions seem to reliably produce a hang-on-exit:
+
+      > (begin (require db) (define c (dsn-connect 'ora)))
+      > (define p (prepare c "select cast(17 as integer) from dual"))
+      > (define p2 (prepare c "select cast(17 as integer) from dual"))
+
+- doesn't hang if only one statement allocated
+- doesn't hang if connection disconnected explicitly
+- doesn't hang if statements freed explicitly with `(send p finalize #t)`
+- gdb backtrace
+
+      #0  0x00007f07354b5945 in pthread_cond_wait@@GLIBC_2.3.2 ()    from /lib64/libpthread.so.0
+      #1  0x00007f0723691057 in SltsPrWrite ()    from /usr/lib/oracle/11.2/client64/lib/libclntsh.so.11.1
+      #2  0x00007f0725a7ccdb in bccFreeProcess ()   from /usr/lib/oracle/11.2/client64/lib/libsqora.so.11.1
+      #3  0x00007f0725a8cb11 in _LibProc ()   from /usr/lib/oracle/11.2/client64/lib/libsqora.so.11.1
+      #4  0x00007f0725a8cce5 in finiSqora ()   from /usr/lib/oracle/11.2/client64/lib/libsqora.so.11.1
+      #5  0x00007f0725a24d12 in __do_global_dtors_aux ()   from /usr/lib/oracle/11.2/client64/lib/libsqora.so.11.1
+      #6  0x00007fffa665c480 in ?? () 
+      #7  0x00007f0725a8cdb1 in _fini ()   from /usr/lib/oracle/11.2/client64/lib/libsqora.so.11.1
