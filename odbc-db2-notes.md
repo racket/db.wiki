@@ -51,3 +51,7 @@ When retrieved as `SQL_C_BINARY`, decimals are translated to scaled integers lik
     100.00000    #x 00 01 00 00 00 0c    --     final sign nibble: c positive, d negative
 
 Or could just use `SQL_C_CHAR`, but does it depend on locale? (Doesn't in my tests...)
+
+## Notes
+
+No parameter types (`unknown`)
