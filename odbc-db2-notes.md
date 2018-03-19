@@ -8,9 +8,14 @@ The following links were useful in setting up a DB2 instance for testing:
 - create database: https://www.ibm.com/support/knowledgecenter/en/SSEPGG_9.7.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0001941.html
 - DB2 uses OS users?: https://www.ibm.com/developerworks/data/library/techarticle/dm-0508wasserman/index.html
 - useful commands: https://wiki.base22.com/btg/a-useful-list-of-ibm-db2-commands-81789781.html
+
+## ODBC Configuration
+
 - ODBC config:
   - https://www.ibm.com/support/knowledgecenter/en/SSEPGG_9.7.0/com.ibm.db2.luw.apdv.cli.doc/doc/t0006349.html
   - http://www.unixodbc.org/doc/db2.html
+
+Always need to run `. /home/db2inst1/sqllib/db2profile` before doing anything.
 
 ## Issue: decimal/numeric results don't work
 
