@@ -1,14 +1,15 @@
 # ODBC Oracle Notes
 
+Whenever using oracle software, must set `ORACLE_HOME` env var:
+- `export ORACLE_HOME=/u01/app/oracle/product/11.2.0/xe`
+- `export LD_LIBRARY_PATH=/usr/lib/oracle/11.2/client64/lib` (or 12.2, for newer version)
+
 ## Setup
 
 - `yum install bc nmap-ncat`
 - run `rpm` on downloaded file
 - Post-install configuration: as root `/etc/init.d/oracle-xe configure`
   - 8080, 1521, (standard password, but letters only)
-
-Whenever using oracle software, must set `ORACLE_HOME` env var:
-- `export ORACLE_HOME=/u01/app/oracle/product/11.2.0/xe`
 
 Installation automatically creates database `XE`, user `system`, password entered in installation
 - connect with `.../sqlplus system@XE`
