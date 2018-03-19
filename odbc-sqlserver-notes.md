@@ -2,12 +2,6 @@
 
 ## Setup
 
-I tried installing SQL Server Express.
-
-I eventually gave up.
-
-## Setup (Take 2)
-
 - install SQL Server Express 2017
   - picked Basic, no customization
     - `Server=localhost\SQLEXPRESS;Database=master;Trusted_Connection=True;`
@@ -16,13 +10,16 @@ I eventually gave up.
 
 ## ODBC configuration
 
-- `Driver = ODBC Driver 13 for SQL Server`
+- `Driver = ODBC Driver 13 for SQL Server` or `Driver = SQL Server Native Client 11.0`
 - `Server = localhost\SQLEXPRESS`
 
 ## Issues
 
-Test failures
-- Several concurrent tests fail with `Connection is busy with results for another command (HY000)`
+Issue: Several concurrent tests fail with `Connection is busy with results for another command (HY000)`
+- need to set `MARS_Connection = Yes` option (can't use gui, must edit registry entry!)
+- refs: https://stackoverflow.com/questions/9017264/why-only-some-users-get-the-error-connection-is-busy-with-results-for-another, https://github.com/catherinedevlin/ipython-sql/issues/54, https://serverfault.com/questions/302169/odbc-sql-server-how-do-i-turn-on-multiple-active-result-setsmars-for-a-syst
+
+Remaining issues (Test failures):
 - Multi-statement string doesn't raise error.
 - `bigint` roundtrip causes overflow error (SQLSTATE 22003)
 - `time` roundtrip causes error: "unsupported type (typeid: -154)"
