@@ -13,11 +13,11 @@
 - `Driver = ODBC Driver 13 for SQL Server` or `Driver = SQL Server Native Client 11.0`
 - `Server = localhost\SQLEXPRESS`
 
-## Issues
-
 Issue: Several concurrent tests fail with `Connection is busy with results for another command (HY000)`
 - need to set `MARS_Connection = Yes` option (can't use gui, must edit registry entry!)
 - refs: https://stackoverflow.com/questions/9017264/why-only-some-users-get-the-error-connection-is-busy-with-results-for-another, https://github.com/catherinedevlin/ipython-sql/issues/54, https://serverfault.com/questions/302169/odbc-sql-server-how-do-i-turn-on-multiple-active-result-setsmars-for-a-syst
+
+## Issues
 
 Remaining issues (Test failures):
 - Multi-statement string doesn't raise error.
