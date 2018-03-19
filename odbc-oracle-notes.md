@@ -68,7 +68,7 @@ Issue: tests fail with "[unixODBC][Oracle][ODBC][Ora]ORA-12516: TNS:listener cou
 
 Issue: `TIME` type broken
 - `(prepare c "select time '12:34:56' as thing from dual")` raises error: "bytes->string/utf-8: ending index is out of range; ending index: 11040..."
-- `SQLDescribeCol` returns garbage size for column name, 9688 for typeid (?)
+- `SQLDescribeCol` returns garbage size for column name, garbage typeid (varies run to run)
 
 Issue: some tests fail because Oracle sometimes converts Integer (values/fields) to Decimal
 - https://stackoverflow.com/questions/24023318/oracle-returns-decimal-for-a-certain-number4-column
