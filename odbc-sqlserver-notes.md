@@ -25,3 +25,9 @@ Remaining issues (Test failures):
 - `time` roundtrip causes error: "unsupported type (typeid: -154)"
   - TODO: allow connection to specify blacklisted types; or fetch as string instead?
 - `timestamp` test causes error: "Explicit conversion from data type datatime2 to timestamp is not allowed. (SQLSTATE: 22018)"
+
+## Notes
+
+No parameter types (`unknown`)
+
+Fetching `NUMERIC/DECIMAL` fields works using `SQL_ARD_TYPE`
