@@ -31,6 +31,8 @@ Issue: `tinyint` roundtrip `-1` causes overflow error (SQLSTATE 22003)
 Issue: `timestamp` test causes error: "Explicit conversion from data type datatime2 to timestamp is not allowed. (SQLSTATE: 22018)"
 - workaround: test as if datetime
 
+No remaining test failures.
+
 ## Notes
 
 No parameter types (`unknown`)
