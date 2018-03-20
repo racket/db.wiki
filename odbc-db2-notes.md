@@ -63,3 +63,5 @@ Or could just use `SQL_C_CHAR`, but does it depend on locale? (Doesn't in my tes
 ## Notes
 
 No parameter types (`unknown`)
+
+Use `#:quirks (no-c-numeric)`
