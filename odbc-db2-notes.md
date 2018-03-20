@@ -64,4 +64,4 @@ Or could just use `SQL_C_CHAR`, but does it depend on locale? (Doesn't in my tes
 
 No parameter types (`unknown`)
 
-Use `#:quirks (no-c-numeric)`
+Use `#:quirks (no-c-numeric)`; no remaining test failures.
