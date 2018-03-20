@@ -66,6 +66,10 @@ Issue: tests fail with "[unixODBC][Oracle][ODBC][Ora]ORA-12516: TNS:listener cou
 
 ## Issues
 
+bigint
+- https://docs.oracle.com/database/121/UNXAR/app_odbc.htm#UNXAR014
+
+
 Issue: `TIME` type broken
 - `(prepare c "select time '12:34:56' as thing from dual")` raises error: "bytes->string/utf-8: ending index is out of range; ending index: 11040..."
 - `SQLDescribeCol` returns garbage size for column name, garbage typeid (varies run to run)
