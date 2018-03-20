@@ -106,3 +106,5 @@ Issue: sometimes quitting interactive racket hangs when connection is open
 No parameter types (`unknown`)
 
 Fetching `DECIMAL/NUMERIC` fields works using `SQL_ARD_TYPE`.
+
+Use `#:quirks (no-c-bigint)`
