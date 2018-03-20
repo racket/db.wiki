@@ -19,12 +19,17 @@ Issue: Several concurrent tests fail with `Connection is busy with results for a
 
 ## Issues
 
-Remaining issues (test failures):
-- Multi-statement string doesn't raise error.
-- `tinyint` roundtrip `-1` causes overflow error (SQLSTATE 22003)
-- `time` roundtrip causes error: "unsupported type (typeid: -154)"
-  - TODO: allow connection to specify blacklisted types; or fetch as string instead?
-- `timestamp` test causes error: "Explicit conversion from data type datatime2 to timestamp is not allowed. (SQLSTATE: 22018)"
+Issue: `time` roundtrip causes error: "unsupported type (typeid: -154)"
+- extension: https://docs.microsoft.com/en-us/sql/relational-databases/native-client-odbc-date-time/data-type-support-for-odbc-date-and-time-improvements
+
+Issue: Multi-statement string doesn't raise error.
+- workaround: skip test
+
+Issue: `tinyint` roundtrip `-1` causes overflow error (SQLSTATE 22003)
+- workaround: test as if smallint
+
+Issue: `timestamp` test causes error: "Explicit conversion from data type datatime2 to timestamp is not allowed. (SQLSTATE: 22018)"
+- workaround: test as if datetime
 
 ## Notes
 
