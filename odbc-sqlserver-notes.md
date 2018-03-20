@@ -19,9 +19,9 @@ Issue: Several concurrent tests fail with `Connection is busy with results for a
 
 ## Issues
 
-Remaining issues (Test failures):
+Remaining issues (test failures):
 - Multi-statement string doesn't raise error.
-- `bigint` roundtrip causes overflow error (SQLSTATE 22003)
+- `tinyint` roundtrip `-1` causes overflow error (SQLSTATE 22003)
 - `time` roundtrip causes error: "unsupported type (typeid: -154)"
   - TODO: allow connection to specify blacklisted types; or fetch as string instead?
 - `timestamp` test causes error: "Explicit conversion from data type datatime2 to timestamp is not allowed. (SQLSTATE: 22018)"
