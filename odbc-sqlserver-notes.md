@@ -33,10 +33,15 @@ Issue: `timestamp` test causes error: "Explicit conversion from data type datati
 
 ## Notes
 
-No parameter types (`unknown`)
+Using `#:strict-parameter-types? #t` seems to work.
 
 Fetching `NUMERIC/DECIMAL` fields works using `SQL_ARD_TYPE`
 
 FIXME: add quirk to send times with fractional times with `SQL_C_SS_TIME2`
 
-No remaining test failures.
+With strict-parameter-types = no
+- No remaining test failures.
+
+With strict-parameter-types = yes
+- numeric test fails (precision HY104)
+- time test fails (typeid: -154)
