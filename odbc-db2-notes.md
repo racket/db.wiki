@@ -40,6 +40,7 @@ Other references:
 - https://docs.microsoft.com/en-us/sql/odbc/reference/appendixes/overriding-default-leading-and-seconds-precision-for-interval-data-types
 - https://docs.microsoft.com/en-us/sql/odbc/reference/syntax/sqlsetdescfield-function
 - https://www.ibm.com/support/knowledgecenter/en/SSEPGG_10.5.0/com.ibm.db2.luw.apdv.cli.doc/doc/r0000651.html
+- http://fractio.nl/2007/10/26/setting-up-unixodbc-with-a-remote-db2/
 
 Decimals
 - https://www.ibm.com/support/knowledgecenter/en/SSEPEK_10.0.0/intro/src/tpc/db2z_numericdatatypes.html
