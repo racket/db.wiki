@@ -54,7 +54,8 @@ Now the following works:
 - but how to set up a DSN?
 
 Issue: cannot connect with ODBC DSN
-- fix? : http://dbtricks.com/?p=55
+- fix from http://dbtricks.com/?p=55
+  - set "TNS Service Name" to `localhost/XE` -- (maybe in general `host[:port][/service_name]`, port default is 1521)
 - The `odbc.ini` field corresponding to "TNS Service Name" is apparently `ServerName`
   - https://stackoverflow.com/questions/30537722/how-do-you-configure-unix-odbc-on-a-linux-server
   - https://stackoverflow.com/questions/36499998/connecting-oracle-with-unixodbc-tnsnet-service-name-is-incorrectly-specified
@@ -66,9 +67,8 @@ Issue: tests fail with "[unixODBC][Oracle][ODBC][Ora]ORA-12516: TNS:listener cou
 
 ## Issues
 
-bigint
+Issue: `SQL_C_[SU]BIGINT` not supported
 - https://docs.oracle.com/database/121/UNXAR/app_odbc.htm#UNXAR014
-
 
 Issue: `TIME` type broken
 - `(prepare c "select time '12:34:56' as thing from dual")` raises error: "bytes->string/utf-8: ending index is out of range; ending index: 11040..."
