@@ -107,7 +107,7 @@ Issue: sometimes quitting interactive racket hangs when connection is open
 
 ## Notes
 
-No parameter types (`unknown`)
+No parameter types (`unknown`) -- `#:strict-parameter-types? #t` gives all params type `varchar`.
 
 Fetching `DECIMAL/NUMERIC` fields works using `SQL_ARD_TYPE`.
 
