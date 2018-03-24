@@ -1,10 +1,25 @@
 # ODBC Oracle Notes
 
-Whenever using oracle software, must set `ORACLE_HOME` env var:
-- `export ORACLE_HOME=/u01/app/oracle/product/11.2.0/xe`
+## Summary for users
+
+Use `#:quirks (no-c-bigint)`
+
+No parameter types (`unknown`) -- `#:strict-parameter-types? #t` gives all params type `varchar`.
+
+## Notes to self
+
+Fetching `DECIMAL/NUMERIC` fields works using `SQL_ARD_TYPE`.
+
+----
+# Setting up a testing environment
+
+Whenever using ODBC driver:
 - `export LD_LIBRARY_PATH=/usr/lib/oracle/11.2/client64/lib` (or 12.2, for newer version)
 
-## Setup
+Whenever using oracle software directly, must set `ORACLE_HOME` env var:
+- `export ORACLE_HOME=/u01/app/oracle/product/11.2.0/xe`
+
+## Setup for Centos 7.4
 
 - `yum install bc nmap-ncat`
 - run `rpm` on downloaded file
@@ -65,18 +80,21 @@ Issue: tests fail with "[unixODBC][Oracle][ODBC][Ora]ORA-12516: TNS:listener cou
 - symptom of too many concurrent connections: https://community.oracle.com/thread/362226
 - fix: increase processes; see http://oraegy.blogspot.cz/2012/11/how-to-increase-processes.html
 
-## Issues
+----
+# Issues
 
 Issue: `SQL_C_[SU]BIGINT` not supported
 - https://docs.oracle.com/database/121/UNXAR/app_odbc.htm#UNXAR014
+- added `no-c-bigint` quirk to work around
 
 Issue: `TIME` type broken
 - `(prepare c "select time '12:34:56' as thing from dual")` raises error: "bytes->string/utf-8: ending index is out of range; ending index: 11040..."
 - `SQLDescribeCol` returns garbage size for column name, garbage typeid (varies run to run)
 
-Issue: some tests fail because Oracle sometimes converts Integer (values/fields) to Decimal
+Issue: some tests failed because Oracle sometimes converts Integer (values/fields) to Decimal (and then Real?)
 - https://stackoverflow.com/questions/24023318/oracle-returns-decimal-for-a-certain-number4-column
 - https://stackoverflow.com/questions/1801608/select-1-from-in-oracle-returns-a-decimal-type
+- adapted test code in a few places
 
 Issue: numeric roundtrip test fails because parameter sent as `SQL_C_DOUBLE`.
 - FIXME: add option to send exact as numeric (if exact? if ...?)
@@ -91,8 +109,9 @@ Issue: sometimes quitting interactive racket hangs when connection is open
       > (define p (prepare c "select cast(17 as integer) from dual"))
       > (define p2 (prepare c "select cast(17 as integer) from dual"))
 
+- seems to require at least two statements prepared (?)
 - doesn't hang if only one statement allocated
-- doesn't hang if connection disconnected explicitly
+- doesn't hang if connection disconnected (explicitly or via custodian shutdown)
 - doesn't hang if statements freed explicitly with `(send p finalize #t)`
 - gdb backtrace
 
@@ -104,11 +123,3 @@ Issue: sometimes quitting interactive racket hangs when connection is open
       #5  0x00007f0725a24d12 in __do_global_dtors_aux ()   from /usr/lib/oracle/11.2/client64/lib/libsqora.so.11.1
       #6  0x00007fffa665c480 in ?? () 
       #7  0x00007f0725a8cdb1 in _fini ()   from /usr/lib/oracle/11.2/client64/lib/libsqora.so.11.1
-
-## Notes
-
-No parameter types (`unknown`) -- `#:strict-parameter-types? #t` gives all params type `varchar`.
-
-Fetching `DECIMAL/NUMERIC` fields works using `SQL_ARD_TYPE`.
-
-Use `#:quirks (no-c-bigint)`
