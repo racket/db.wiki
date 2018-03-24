@@ -1,5 +1,18 @@
 # ODBC SQL Server notes
 
+## Summary for users
+
+Using `#:strict-parameter-types? #t` seems to work.
+
+## Notes to self
+
+Fetching `NUMERIC/DECIMAL` fields works using `SQL_ARD_TYPE`
+
+FIXME: add quirk to send times with fractional times with `SQL_C_SS_TIME2`?
+
+----
+# Setting up a testing env
+
 ## Setup
 
 - install SQL Server Express 2017
@@ -21,6 +34,7 @@ Issue: Several concurrent tests fail with `Connection is busy with results for a
 
 Issue: `time` roundtrip causes error: "unsupported type (typeid: -154)"
 - extension: https://docs.microsoft.com/en-us/sql/relational-databases/native-client-odbc-date-time/data-type-support-for-odbc-date-and-time-improvements
+- added `SQL_SS_TIME2` support
 
 Issue: Multi-statement string doesn't raise error.
 - workaround: skip test
@@ -30,18 +44,3 @@ Issue: `tinyint` roundtrip `-1` causes overflow error (SQLSTATE 22003)
 
 Issue: `timestamp` test causes error: "Explicit conversion from data type datatime2 to timestamp is not allowed. (SQLSTATE: 22018)"
 - workaround: test as if datetime
-
-## Notes
-
-Using `#:strict-parameter-types? #t` seems to work.
-
-Fetching `NUMERIC/DECIMAL` fields works using `SQL_ARD_TYPE`
-
-FIXME: add quirk to send times with fractional times with `SQL_C_SS_TIME2`
-
-With strict-parameter-types = no
-- No remaining test failures.
-
-With strict-parameter-types = yes
-- numeric test fails (precision HY104)
-- time test fails (typeid: -154)
