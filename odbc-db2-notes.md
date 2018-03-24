@@ -1,6 +1,18 @@
 # ODBC DB2 Notes
 
-## Setup
+## Summary for users
+
+Use `#:quirks (no-c-numeric)`; no remaining test failures.
+
+Using `#:strict-parameter-types? #t` seems to work.
+
+----
+# Setting up a testing environment
+
+Whenever using ODBC driver or calling db2 software:
+- `. /home/db2inst1/sqllib/db2profile`
+
+## Setup for Centos 7.4
 
 The following links were useful in setting up a DB2 instance for testing:
 - https://www.ibm.com/support/knowledgecenter/en/SSEPGG_9.5.0/com.ibm.db2.luw.qb.server.doc/doc/c0008711.html
@@ -60,9 +72,3 @@ When retrieved as `SQL_C_BINARY`, decimals are translated to scaled integers lik
     100.00000    #x 00 01 00 00 00 0c    --     final sign nibble: c positive, d negative
 
 Or could just use `SQL_C_CHAR`, but does it depend on locale? (Doesn't in my tests...)
-
-## Notes
-
-Using `#:strict-parameter-types? #t` seems to work.
-
-Use `#:quirks (no-c-numeric)`; no remaining test failures.
