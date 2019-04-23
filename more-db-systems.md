@@ -1,0 +1,37 @@
+# Supported DB systems
+- [PostgreSQL](https://www.postgresql.org/)
+  - [CockroachDB](https://www.cockroachlabs.com/)
+    - PostgreSQL wire protocol: https://www.cockroachlabs.com/docs/stable/frequently-asked-questions.html
+    - compatibility: https://www.cockroachlabs.com/blog/why-postgres/
+- [MySQL](https://mysql.com/)
+  - [MariaDB](https://mariadb.org/)
+- [SQLite3](https://www.sqlite.org/index.html)
+- [Cassandra](http://cassandra.apache.org/)
+  - [Scylla](https://www.scylladb.com/)
+    - uses CQL binary protocol v3: https://docs.scylladb.com/getting-started/scylla_drivers/
+
+# Other DB systems
+- [MongoDB](https://www.mongodb.com/) -- document db
+- [RethinkDB](https://www.rethinkdb.com/) -- document db
+- [Redis](https://redis.io/) -- in-memory "store" w/ rich values
+  - protocol: https://redis.io/topics/protocol
+- [Timescale](https://www.timescale.com/)  -- built on postgresql
+- Apache [CouchDB](https://couchdb.apache.org/) -- JSON document?
+  - protocol: HTTP+JSON, http://docs.couchdb.org/en/stable/api/index.html
+  - nearly just store + retrieve?
+  - guide: http://guide.couchdb.org/
+- Google [BigQuery](https://cloud.google.com/bigquery/)
+  - protocols: REST/HTTP vs gRPC: https://cloud.google.com/apis/docs/client-libraries-explained
+- [Firebird](http://www.firebirdsql.org/) -- relational
+- Amazon [DynamoDB](https://docs.aws.amazon.com/dynamodb/) -- nosql
+  - protocol: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.LowLevelAPI.html
+- Apache [Hive](https://cwiki.apache.org/confluence/display/Hive/Home) -- SQL-like?
+  - Thrift-based protocol
+- [Neo4j](https://neo4j.com/) -- graph db
+  - protocols https://neo4j.com/developer/language-guides/
+    - Bolt: https://boltprotocol.org/
+    - HTTP? (deprecated?)
+
+----
+# References
+- https://geekflare.com/open-source-database/
