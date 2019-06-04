@@ -9,13 +9,13 @@
 
 Create user
 - https://stackoverflow.com/questions/5016505/mysql-grant-all-privileges-on-database
-- log in to mariadb: `mysql -u root -p`
+- log in to mysql: `mysql -u root -p`
 - `create user 'ryan'@'%' identified by 'XXXX';
 - `grant all privileges on *.* to 'ryan'@'%';  (optional `with grant option`)
 - `flush privileges`
 
 - edit `/etc/mysql/mysql.conf.d/mysql.cnf`: in section `[mysqld]` add `bind-address = 0.0.0.0`
-- restart: `sudo systemctl restart mariadb`
+- restart: `sudo systemctl restart mysql`
 
 
 ## Protocol references
