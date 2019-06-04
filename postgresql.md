@@ -46,3 +46,5 @@ set password_encryption = 'scram-sha-256';
 create user ryan_scram in role scram_users password 'XXX';
 create user ryan_pam in role pam_users;
 ```
+
+Note: PAM authentication doesn't work without more setup, because postgresql doesn't run as root, so it can't check the passwords of arbitrary users. But this is enough to check that `pam` leads to a cleartext password request.
