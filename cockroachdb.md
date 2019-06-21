@@ -43,3 +43,8 @@ Test Racket connection with client certificate:
 (ssl-load-verify-source! ctx "certs/ca.crt")
 (postgresql-connect #:port 26257 #:ssl 'yes #:ssl-context ctx #:database "test" #:user "rktclient")
 ```
+
+----
+
+## References:
+- https://www.cockroachlabs.com/docs/stable/create-security-certificates.html
