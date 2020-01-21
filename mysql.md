@@ -10,7 +10,7 @@
 Create user
 - https://stackoverflow.com/questions/5016505/mysql-grant-all-privileges-on-database
 - log in to mysql: `mysql -u root -p`
-- `create user 'ryan'@'%' identified by 'XXXX';
+- `create user 'ryan'@'%' identified by 'XXXX';`
 - `grant all privileges on *.* to 'ryan'@'%';  (optional `with grant option`)
 - `flush privileges`
 
