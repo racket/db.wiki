@@ -38,6 +38,8 @@
   - protocol: compatible with Apache Hive?
 - Apache [Accumulo](https://accumulo.apache.org/)
   - protocol: Thrift-based
+- [Bedrock](https://bedrockdb.com/)
+  - protocol: speaks MySQL protocol, also has text/json-based custom protocol
 
 ----
 # References
