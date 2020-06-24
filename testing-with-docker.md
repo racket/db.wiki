@@ -17,7 +17,7 @@ docker pull postgresql
 ### with MD5 authentication and TLS
 
 ```
-sudo docker run --rm --name testdb-postgres --publish 5432:5432 \
+sudo docker run --name testdb-postgres --publish 5432:5432 \
   -e POSTGRES_USER=rkt \
   -e POSTGRES_PASSWORD=rktpwd \
   -e POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256 \
@@ -33,7 +33,7 @@ docker rm --force testdb-postgres
 ### with SCRAM-SHA-256 authentication and TLS
 
 ```
-docker run --rm --name testdb-postgres --publish 5432:5432 \
+docker run --name testdb-postgres --publish 5432:5432 \
   -e POSTGRES_USER=rkt \
   -e POSTGRES_PASSWORD=rktpwd \
   -e POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256 \
@@ -59,7 +59,7 @@ docker pull mysql
 ```
 
 ```
-docker run --rm --name testdb-mysql --publish 3306:3306 \
+docker run --name testdb-mysql --publish 3306:3306 \
   -e MYSQL_ROOT_PASSWORD=myrootpwd \
   -e MYSQL_USER=rkt \
   -e MYSQL_PASSWORD=rktpwd \
@@ -78,3 +78,32 @@ docker pull mariadb
 ```
 
 The server can be started using the same command as for `mysql`, just replacing `mysql` with `mariadb`.
+
+----
+# Oracle
+
+References:
+- https://github.com/oracle/docker-images/tree/master/OracleDatabase/SingleInstance
+  (see README for instructions)
+- https://github.com/oracle/docker-images/blob/master/OracleDatabase/SingleInstance/FAQ.md
+  - for insufficient shared memory error on container startup
+
+Building docker images:
+- `git clone https://github.com/oracle/docker-images`
+- `cd docker-images/OracleDatabase/SingleInstance/dockerfiles`
+- get `oracle-xe-11.2.0-1.0.x86_64.rpm.zip` and put it in `11.2.0.2`
+- `sudo ./buildDockerImage.sh -x -v 11.2.0.2`
+- `sudo ./buildDockerImage.sh -x -v 18.4.0`
+  - This took a long time, so I gave up and interrupted it.
+
+Installing Oracle ODBC libs on host:
+- https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html
+
+```
+docker run --name testdb-oracle --publish 1521:1521 --publish 5500:5500 \
+  -e ORACLE_PWD=orapwd \
+  --shm-size=1g \
+  -d oracle/database:11.2.0.2-xe
+# ... run tests ...
+docker rm --force testdb-oracle
+```
