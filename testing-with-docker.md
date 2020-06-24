@@ -70,3 +70,11 @@ docker rm --force testdb-mysql
 ```
 
 Note: latest version (8) defaults to caching-sha2-password, so client must connect with ssl=yes first.
+
+### MariaDB
+
+```
+docker pull mariadb
+```
+
+The server can be started using the same command as for `mysql`, just replacing `mysql` with `mariadb`.
