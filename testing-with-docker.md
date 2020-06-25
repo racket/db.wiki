@@ -17,7 +17,7 @@ docker pull postgresql
 ### with MD5 authentication and TLS
 
 ```
-sudo docker run --name testdb-postgres --publish 5432:5432 \
+docker run --name testdb-postgres --publish 5432:5432 \
   -e POSTGRES_USER=rkt \
   -e POSTGRES_PASSWORD=rktpwd \
   -e POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256 \
