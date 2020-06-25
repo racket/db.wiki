@@ -136,3 +136,18 @@ docker run --name testdb-db2 -p 50000:50000 \
 # ... run tests ...
 docker rm --force testdb-db2
 ```
+
+----
+# MS SQL Server
+
+References:
+- https://hub.docker.com/_/microsoft-mssql-server
+- https://www.freetds.org/userguide/dsnless.html
+
+```
+docker run --name testdb-ms --publish 1433:1433 \
+  -e 'ACCEPT_EULA=Y' \
+  -e 'SA_PASSWORD=abcdEFGH89!' \
+  -e 'MSSQL_PID=Express' \
+  mcr.microsoft.com/mssql/server
+````
