@@ -107,3 +107,32 @@ docker run --name testdb-oracle --publish 1521:1521 --publish 5500:5500 \
 # ... run tests ...
 docker rm --force testdb-oracle
 ```
+
+
+----
+# DB2
+
+References:
+- https://hub.docker.com/r/ibmcom/db2
+- https://www.ibm.com/support/pages/tech-tip-setting-unixodbc-driver-manager-and-odbc-environment-db2
+- https://www.ibm.com/support/pages/howto-setup-odbc-application-connectivity-linux
+
+```
+docker pull ibmcom/db2
+```
+
+Setting up ODBC:
+- https://www.ibm.com/support/knowledgecenter/SSEPGG_11.1.0/com.ibm.db2.luw.apdv.cli.doc/doc/t0061216.html
+- https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.swg.im.dbclient.install.doc/doc/t0060690.html
+- can avoid db2dsdriver.cfg by using connection string, eg
+  - `DRIVER=Db2;Database=testdb;Hostname=localhost;Port=50001;UID=db2inst1;PWD=db2pwd`
+
+```
+docker run --name testdb-db2 -p 50000:50000 \
+  --privileged=true -e LICENSE=accept \
+  -e DB2INST1_PASSWORD=db2pwd \
+  -e DBNAME=testdb \
+  ibmcom/db2
+# ... run tests ...
+docker rm --force testdb-db2
+```
