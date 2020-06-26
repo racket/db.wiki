@@ -126,6 +126,9 @@ Setting up ODBC:
 - https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.swg.im.dbclient.install.doc/doc/t0060690.html
 - can avoid db2dsdriver.cfg by using connection string, eg
   - `DRIVER=Db2;Database=testdb;Hostname=localhost;Port=50001;UID=db2inst1;PWD=db2pwd`
+- connecting to server is very slow if there is no existing connection
+  - adding `'keep-unused-connection` to test suite drops time from 150s to less than 1s
+  - probably related: https://stackoverflow.com/questions/25788253/connecting-to-db2-through-odbc-is-extremely-slow (see answer re `ACTIVATE`)
 
 ```
 docker run --name testdb-db2 -p 50000:50000 \
