@@ -46,7 +46,7 @@ docker run --name testdb-postgres --publish 5432:5432 \
 docker rm --force testdb-postgres
 ```
 
-The command above 
+The server can be shut down with Ctrl-C, but the container must still be removed.
 
 ----
 ## MySQL
@@ -153,4 +153,19 @@ docker run --name testdb-ms --publish 1433:1433 \
   -e 'SA_PASSWORD=abcdEFGH89!' \
   -e 'MSSQL_PID=Express' \
   mcr.microsoft.com/mssql/server
+# ... run tests ...
+docker rm --force testdb-ms
 ````
+
+----
+# Cassandra
+
+References:
+- https://hub.docker.com/_/cassandra
+
+```
+docker run --name testdb-cassandra --publish 9042:9042 \
+  cassandra
+# ... run tests ...
+docker rm --force testdb-cassandra
+```
