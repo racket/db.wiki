@@ -38,7 +38,7 @@ docker run --name testdb-postgres --publish 5432:5432 \
   -e POSTGRES_PASSWORD=rktpwd \
   -e POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256 \
   -e POSTGRES_HOST_AUTH_METHOD=scram-sha-256 \
-  -d postgres \
+  postgres \
   -c 'ssl=on' \
   -c 'ssl_cert_file=/etc/ssl/certs/ssl-cert-snakeoil.pem' \
   -c 'ssl_key_file=/etc/ssl/private/ssl-cert-snakeoil.key'
