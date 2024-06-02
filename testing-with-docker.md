@@ -83,31 +83,26 @@ The server can be started using the same command as for `mysql`, just replacing 
 # Oracle
 
 References:
-- https://github.com/oracle/docker-images/tree/master/OracleDatabase/SingleInstance
-  (see README for instructions)
-- https://github.com/oracle/docker-images/blob/master/OracleDatabase/SingleInstance/FAQ.md
-  - for insufficient shared memory error on container startup
+- https://container-registry.oracle.com/ords/ocr/ba/database/free
 
-Building docker images:
-- `git clone https://github.com/oracle/docker-images`
-- `cd docker-images/OracleDatabase/SingleInstance/dockerfiles`
-- get `oracle-xe-11.2.0-1.0.x86_64.rpm.zip` and put it in `11.2.0.2`
-- `sudo ./buildDockerImage.sh -x -v 11.2.0.2`
-- `sudo ./buildDockerImage.sh -x -v 18.4.0`
-  - This took a long time, so I gave up and interrupted it.
+Fetching docker images:
+- `podman login container-registry.oracle.com` --- requires account
+- `podman pull container-registry.oracle.com/database/free:latest`
+- As of 6/2/2024, this fetches "Oracle Database Free Release 23ai (23.4.0.0)", which has the SID "FREE".
+  The test-dsn.rktd entries have been updated.
 
 Installing Oracle ODBC libs on host:
 - https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html
 
 ```
 docker run --name testdb-oracle --publish 1521:1521 --publish 5500:5500 \
+  -e ORACLE_SID=FREE \
   -e ORACLE_PWD=orapwd \
   --shm-size=1g \
-  -d oracle/database:11.2.0.2-xe
+  -d container-registry.oracle.com/database/free
 # ... run tests ...
 docker rm --force testdb-oracle
 ```
-
 
 ----
 # DB2
