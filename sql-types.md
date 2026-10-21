@@ -26,7 +26,7 @@ Reference: https://learn.microsoft.com/en-us/sql/t-sql/data-types/data-types-tra
     - see https://techcommunity.microsoft.com/blog/sqlserver/introducing-utf-8-support-for-sql-server/734928
     - example collation: `COLLATE LATIN1_GENERAL_100_CI_AS_SC_UTF8`
     - set database collation: `ALTER DATABASE $dbname COLLATE $collation ;`
-      - [get collation](https://learn.microsoft.com/en-us/sql/relational-databases/collations/view-collation-information):
+    - [get collation](https://learn.microsoft.com/en-us/sql/relational-databases/collations/view-collation-information):
       - `SELECT CONVERT (varchar(256), SERVERPROPERTY('collation'));`
       - `SELECT CONVERT (varchar(256), DATABASEPROPERTYEX('database_name','collation'));`
   - If `n` not specified for `CAST` or `CONVERT`, defaults to 30.
@@ -40,20 +40,34 @@ Reference: https://learn.microsoft.com/en-us/sql/t-sql/data-types/data-types-tra
 
 ## Oracle
 
-| SQL Type        | ODBC Type                     | Notes |
-|-----------------|-------------------------------|-------|
-| `CHAR`          | `SQL_CHAR`                    |       |
-| `VARCHAR2`      | `SQL_VARCHAR`                 |       |
-| `NUMERIC`       | `SQL_NUMERIC` or `SQL_DOUBLE` |       |
-| `BINARY_FLOAT`  | `SQL_REAL`                    |       |
-| `BINARY_DOUBLE` | `SQL_DOUBLE`                  |       |
-| `LONG`          | `SQL_LONGVARCHAR`             |       |
-| `LONG RAW`      | `SQL_LONGVARBINARY`           |       |
-| `RAW`           | `SQL_BINARY`                  |       |
-| `BLOB`          | `SQL_LONGVARBINARY`           |       |
-| `CLOB`          | `SQL_LONGVARCHAR`             |       |
+References:
+- https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Data-Types.html
+- https://docs.oracle.com/en/database/oracle/oracle-database/26/odbcd/using-oracle-database-odbc-driver.html
 
-VARCHAR2 max len: 4000 bytes standard, up to 32KiB by setting
+| SQL Type       | ODBC Type                             | Max (SQL)                      |
+|----------------|---------------------------------------|--------------------------------|
+| `varchar2(n)`  | `SQL_VARCHAR`                         | 4000 bytes / 32K if "extended" |
+| `nvarchar2(n)` | `SQL_WVARCHAR`                        | 4000 bytes / 32K if "extended" |
+| `raw(n)`       | `SQL_VARBINARY`                       | 2000 bytes / 32K if "extended  |
+| `char(n)`      | `SQL_CHAR`                            | 2000 bytes                     |
+| `nchar(n)`     | `SQL_WCHAR`                           | 2000 bytes                     |
+| `clob`         |                                       | 2^32 blocks (?)                |
+| `nclob`        |                                       | 2^32 blocks (?)                |
+| `blob`         |                                       | 2^32 blocks (?)                |
+| `long` (!)     | `SQL_LONGVARCHAR`, `SQL_WLONGVARCHAR` |                                |
+| `long raw` (!) | `SQL_LONGVARBINARY`                   |                                |
+
+- `char`, `varchar2`
+  - uses database character set, specified when db created
+- `nchar`, `nvarchar2`
+  - uses "national character set" (`AL16UTF16` or `UTF8`)
+- `long` is deprecated; use `{c,nc,b}lob` instead
+- `long raw` is deprecated; use `blob` instead
+- `raw` is variable-length binary
+- [comparison rules](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Data-Type-Comparison-Rules.html)
+- ODBC: "All conversions in Appendix D of the Microsoft ODBC 3.52 Software
+  Development Kit and Programmer's Reference are supported for the ODBC SQL data
+  types listed from a call to SQLGetInfo with the appropriate information type."
 
 ## DB2
 
