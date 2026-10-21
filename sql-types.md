@@ -1,5 +1,3 @@
-# SQL Types
-
 Notes on SQL types, particular character/binary types,
 particularly for different ODBC drivers.
 
