@@ -71,10 +71,68 @@ References:
 
 ## DB2
 
-| SQL Type  | ODBC Type                           | Notes |
-|-----------|-------------------------------------|-------|
-| `BLOB`    | `SQL_LONGVARBINARY` (or `SQL_BLOB`) |       |
-| `CHAR`    | `SQL_CHAR`                          |       |
-| `VARCHAR` | `SQL_VARCHAR`                       |       |
-| `CLOB`    | `SQL_LONGVARCHAR`                   |       |
-| `DBCLOB`  | `SQL_WLONGVARCHAR`                  |       |
+References:
+- https://www.ibm.com/docs/en/db2/12.1.x?topic=le-data-types
+- https://www.ibm.com/docs/en/i/7.6.0?topic=iaodsd-odbc-data-types-how-they-correspond-db2-i-database-types
+
+| SQL Type       | ODBC Type                              | Max                          |
+|----------------|----------------------------------------|------------------------------|
+| `char(n)`      | `SQL_CHAR`                             | 255 "code units"             |
+| `varchar(n)`   | `SQL_VARCHAR`                          | 32K bytes                    |
+| `clob`         | `SQL_LONGVARCHAR`                      | 2^31 bytes                   |
+| `graphic(n)`   | `SQL_CHAR` / `SQL_WCHAR`               | 127 units                    |
+| `vargraphic`   | `SQL_VARCHAR` / `SQL_WVARCHAR`         | 32K bytes                    |
+| `dbclob`       | `SQL_LONGVARCHAR` / `SQL_WLONGVARCHAR` | 2^31 bytes                   |
+| `nchar(n)`     | `SQL_WCHAR`                            | alias for `char` instance    |
+| `nvarchar(n)`  | `SQL_WVARCHAR`                         | alias for `varchar` instance |
+| `nclob`        | `SQL_WLONGVARCHAR`                     | alias for `clob` instance    |
+| `binary(n)`    | `SQL_BINARY`                           | 255 bytes                    |
+| `varbinary(n)` | `SQL_VARBINARY`                        | 32K bytes                    |
+| `blob`         | `SQL_LONGVARBINARY`                    | 2^31                         |
+
+- [`char`, `varchar`, `clob`](https://www.ibm.com/docs/en/db2/12.1.x?topic=dtl-character-strings)
+  - "The functions in the SYSFUN schema taking a VARCHAR as an argument will not
+    accept VARCHARs greater than 4,000 bytes long as an argument..."
+  - Can be UTF-8 ("CCSID for UTF-8 is 1208")
+- [`graphic`, `vargraphic`, `dbclob`](https://www.ibm.com/docs/en/db2/12.1.x?topic=list-graphic-strings)
+  - holds "double-byte character data"
+- [`nchar`, `nvarchar`, `nclob`](https://www.ibm.com/docs/en/db2/12.1.x?topic=list-national-character-strings)
+  - represents character data in UTF-8 or UTF-16BE
+- [promotion of data types](https://www.ibm.com/docs/en/db2/12.1.x?topic=types-promotion-data)
+- [casting between types](https://www.ibm.com/docs/en/db2/12.1.x?topic=types-casting-between-data)
+
+
+## Firebird
+
+References:
+- https://firebirdsql.org/file/documentation/chunk/en/refdocs/fblangref50/fblangref50-datatypes.html
+
+| SQL Type       | ODBC Type | Max         |
+|----------------|-----------|-------------|
+| `char(n)`      |           | 32K bytes   |
+| `varchar(n)`   |           | 32K bytes   |
+| `binary(n)`    |           | 32K bytes   |
+| `varbinary(n)` |           | 32K bytes   |
+| `blob`         |           | ~2^32 bytes |
+
+- [character data types](https://firebirdsql.org/file/documentation/chunk/en/refdocs/fblangref50/fblangref50-datatypes-chartypes.html)
+  - character set `UTF8`
+  - `BINARY` is alias for `CHAR CHARACTER SET OCTETS`
+  - `nchar`/`nvarchar` are aliases for `char`/`varchar` with character set `ISO8859_1`, aka Latin-1 (8 bit)
+- [binary data types](https://firebirdsql.org/file/documentation/chunk/en/refdocs/fblangref50/fblangref50-datatypes-bnrytypes.html)
+  - blob has subtype (binary or text), charset, segment size (irrelevant?), collation
+
+## MS Access
+
+References:
+- https://support.microsoft.com/en-us/access/data-types-for-access-desktop-databases
+- https://learn.microsoft.com/en-us/sql/odbc/microsoft/microsoft-access-data-types
+- https://learn.microsoft.com/en-us/sql/odbc/microsoft/sqlconfigdatasource-access-driver
+
+| SQL Type            | ODBC Type                               | Max        |
+|---------------------|-----------------------------------------|------------|
+| short text / `text` | `SQL_VARCHAR` / `SQL_WVARCHAR`          | 255 chars? |
+| long text / `memo`  | `SQL_LONGVARCHARR` / `SQL_WLONGVARCHAR` | ~1G bytes  |
+| `long binary`       | `SQL_LONGBINARY`                        |            |
+| `varbinary`         | `SQL_VARBINARY`                         |            |
+
