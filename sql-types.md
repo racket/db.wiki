@@ -1,6 +1,33 @@
 Notes on SQL types, particular character/binary types,
 particularly for different ODBC drivers.
 
+https://learn.microsoft.com/en-us/sql/odbc/reference/appendixes/converting-data-from-c-to-sql-data-types
+
+## PostgreSQL
+
+Reference: https://www.postgresql.org/docs/current/datatype.html
+
+| SQL Type     | ODBC Type | Max                 |
+|--------------|-----------|---------------------|
+| `char(n)`    |           | ~10M chars          |
+| `varchar(n)` |           | ~10M chars          |
+| `text`       |           | 2^30                |
+| `bpchar`     |           | 2^30, blank-trimmed |
+| `varchar`    |           | 2^30                |
+
+## MySQL
+
+Reference: https://dev.mysql.com/doc/refman/8.0/en/data-types.html
+
+| SQL Type        | ODBC Type           | Max                     |
+|-----------------|---------------------|-------------------------|
+| `char(n)`       |                     | 255 chars               |
+| `varchar(n)`    |                     | 64K bytes               |
+| `binary(n)`     |                     | 255 bytes ?             |
+| `varbinary(n)`  |                     | 64K bytes ?             |
+| `text` variants | `SQL_LONGVARCHAR`   | 255, 64K, 16M, 4G bytes |
+| `blob` variants | `SQL_LONGVARBINARY` | 255, 64K, 16M, 4G bytes |
+
 ## MS SQL Server
 
 Reference: https://learn.microsoft.com/en-us/sql/t-sql/data-types/data-types-transact-sql
