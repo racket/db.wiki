@@ -41,6 +41,24 @@
 - [Bedrock](https://bedrockdb.com/)
   - protocol: speaks MySQL protocol, also has text/json-based custom protocol
 
-----
-# References
+## References
 - https://geekflare.com/open-source-database/
+
+----
+# System-specific notes
+
+## MySQL protocol references
+
+Protocol:
+- https://dev.mysql.com/doc/internals/en/client-server-protocol.html
+- https://dev.mysql.com/doc/dev/mysql-server/latest/PAGE_PROTOCOL.html
+
+Authentication:
+- sha2 authentication:
+  - https://dev.mysql.com/doc/dev/mysql-server/latest/page_caching_sha2_authentication_exchanges.html
+  - https://dev.mysql.com/doc/refman/8.0/en/caching-sha2-pluggable-authentication.html
+  - https://mysqlserverteam.com/mysql-8-0-4-new-default-authentication-plugin-caching_sha2_password/
+- MariaDB: https://mariadb.org/history-of-mysql-mariadb-authentication-protocols/
+
+X Protocol:
+- https://mysqlserverteam.com/mysql-5-7-12-part-3-more-than-just-sql/
