@@ -12,7 +12,15 @@ See also `db-test/tests/db/test-dsn.rktd`.
 
 ## MS SQL Server
 
+ODBC Driver 18 for SQL Server:
 - No quirks (currently) required.
+- Using `#:strict-parameter-types? #t` seems to work.
+
+ODBC Driver 17 for SQL Server:
+- same as v18 except test involving non-BMP unicode strings fails
+
+FreeTDS (tdsodbc 1.3.6):
+- Needs quirks: `no-c-numeric`, `string-longvarchar-always`, `bytes-longvarbinary-always`
 - Using `#:strict-parameter-types? #t` seems to work.
 
 ## Oracle
