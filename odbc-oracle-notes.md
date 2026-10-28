@@ -2,6 +2,17 @@ See summary at [[ODBC]].
 
 # Development notes
 
+## Issue: `VARCHAR` as UTF8 needs `NLS_LANG`
+
+Treating `VARCHAR` as UTF8 fails, despite server/database charset settings, if *ODBC client locale* is not set to accept UTF8.
+Setting the client locale can apparently only be done via environment variable:
+- https://stackoverflow.com/questions/1998771/in-oracle-how-do-i-change-my-session-to-display-utf8
+- https://docs.oracle.com/en/database/oracle/oracle-database/26/nlspg/setting-up-globalization-support-environment.html
+- https://docs.oracle.com/en/database/oracle/oracle-database/26/odbcd/unicode-support.html
+- https://www.oracle.com/database/technologies/faq-nls-lang.html
+
+Workaround: `export NLS_LANG=AMERICAN_AMERICA.AL32UTF8` (or similar) before running tests
+
 ## Issue: SQLGetData with SQL_C_BINARY loses data
 
 Googling "oracle sqlgetdata with sql_c_binary bug" produced the following:
