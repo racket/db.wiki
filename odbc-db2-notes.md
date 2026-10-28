@@ -1,8 +1,4 @@
-# Summary for users
-
-Use `#:quirks (no-c-numeric)`; no remaining test failures.
-
-Using `#:strict-parameter-types? #t` seems to work.
+See summary at [[ODBC]].
 
 # Development notes
 
