@@ -15,6 +15,8 @@ Workaround: `export NLS_LANG=AMERICAN_AMERICA.AL32UTF8` (or similar) before runn
 
 ## Issue: SQLGetData with SQL_C_BINARY loses data
 
+A `VARBINARY` roundtrip test with 256 bytes failed because the result was shorter; specifically, the 51st expected byte was dropped. The initial buffer is 50 bytes. Testing with other initial buffer sizes confirmed that the boundary between first and second `SQLGetData` calls would have a missing byte.
+
 Googling "oracle sqlgetdata with sql_c_binary bug" produced the following:
 > [...]<br>
 > 2. Multi-Chunk Retrieval Truncation (Off-by-One Byte Loss)<br>
