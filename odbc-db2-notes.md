@@ -1,33 +1,10 @@
-# ODBC DB2 Notes
-
-## Summary for users
+# Summary for users
 
 Use `#:quirks (no-c-numeric)`; no remaining test failures.
 
 Using `#:strict-parameter-types? #t` seems to work.
 
-----
-# Setting up a testing environment
-
-Whenever using ODBC driver or calling db2 software:
-- `. /home/db2inst1/sqllib/db2profile`
-
-## Setup for Centos 7.4
-
-The following links were useful in setting up a DB2 instance for testing:
-- https://www.ibm.com/support/knowledgecenter/en/SSEPGG_9.5.0/com.ibm.db2.luw.qb.server.doc/doc/c0008711.html
-- manual configuration: https://www.ibm.com/support/knowledgecenter/SSEPGG_9.5.0/com.ibm.db2.luw.qb.server.doc/doc/t0007067.html
-- create database: https://www.ibm.com/support/knowledgecenter/en/SSEPGG_9.7.0/com.ibm.db2.luw.admin.cmd.doc/doc/r0001941.html
-- DB2 uses OS users?: https://www.ibm.com/developerworks/data/library/techarticle/dm-0508wasserman/index.html
-- useful commands: https://wiki.base22.com/btg/a-useful-list-of-ibm-db2-commands-81789781.html
-
-## ODBC Configuration
-
-- ODBC config:
-  - https://www.ibm.com/support/knowledgecenter/en/SSEPGG_9.7.0/com.ibm.db2.luw.apdv.cli.doc/doc/t0006349.html
-  - http://www.unixodbc.org/doc/db2.html
-
-Always need to run `. /home/db2inst1/sqllib/db2profile` before doing anything.
+# Development notes
 
 ## Issue: decimal/numeric results don't work
 
