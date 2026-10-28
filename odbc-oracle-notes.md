@@ -5,11 +5,11 @@ See summary at [[ODBC]].
 ## Issue: SQLGetData with SQL_C_BINARY loses data
 
 Googling "oracle sqlgetdata with sql_c_binary bug" produced the following:
-> [...]
-> 2. Multi-Chunk Retrieval Truncation (Off-by-One Byte Loss)
-> If you use a loop to pull data in sequential chunks (e.g., passing a 256-byte or 4096-byte buffer until SQL_SUCCESS_WITH_INFO stops returning), the driver can experience an off-by-one byte truncation at the boundary of every single chunk. (php link)
-> The Cause: The driver natively expects null-terminators (\0) when calculating string buffer limits (SQL_C_CHAR / SQL_C_WCHAR). When configured for strict binary arrays (SQL_C_BINARY), it incorrectly tries to adjust the buffer size pointer as if a null-terminator was injected, discarding the final payload byte of each block. (mysql bug link)
-> The Fix: If you cannot update the driver, bypass piecewise SQLGetData loop mechanics by setting your target chunk sizes significantly higher than your maximum payload size, forcing the driver to complete the operations in a single fetch block. (php link)
+> [...]<br>
+> 2. Multi-Chunk Retrieval Truncation (Off-by-One Byte Loss)<br>
+> If you use a loop to pull data in sequential chunks (e.g., passing a 256-byte or 4096-byte buffer until SQL_SUCCESS_WITH_INFO stops returning), the driver can experience an off-by-one byte truncation at the boundary of every single chunk. (php link)<br>
+> The Cause: The driver natively expects null-terminators (\0) when calculating string buffer limits (SQL_C_CHAR / SQL_C_WCHAR). When configured for strict binary arrays (SQL_C_BINARY), it incorrectly tries to adjust the buffer size pointer as if a null-terminator was injected, discarding the final payload byte of each block. (mysql bug link)<br>
+> The Fix: If you cannot update the driver, bypass piecewise SQLGetData loop mechanics by setting your target chunk sizes significantly higher than your maximum payload size, forcing the driver to complete the operations in a single fetch block. (php link)<br>
 > [...]
 
 Links:
