@@ -1,25 +1,12 @@
-# ODBC SQL Server notes
+See summary at [[ODBC]].
 
-## Summary for users
-
-Using `#:strict-parameter-types? #t` seems to work.
+# Development notes
 
 ## Notes to self
 
 Fetching `NUMERIC/DECIMAL` fields works using `SQL_ARD_TYPE`
 
 FIXME: add quirk to send times with fractional times with `SQL_C_SS_TIME2`?
-
-----
-# Setting up a testing env
-
-## Setup
-
-- install SQL Server Express 2017
-  - picked Basic, no customization
-    - `Server=localhost\SQLEXPRESS;Database=master;Trusted_Connection=True;`
-- install SSMS 17.5
-- turn on protocols
 
 ## ODBC configuration
 
