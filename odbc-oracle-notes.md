@@ -2,6 +2,35 @@ See summary at [[ODBC]].
 
 # Development notes
 
+## Issue: SQLGetData with SQL_C_BINARY loses data
+
+Googling "oracle sqlgetdata with sql_c_binary bug" produced the following:
+> [...]
+> 2. Multi-Chunk Retrieval Truncation (Off-by-One Byte Loss)
+> If you use a loop to pull data in sequential chunks (e.g., passing a 256-byte or 4096-byte buffer until SQL_SUCCESS_WITH_INFO stops returning), the driver can experience an off-by-one byte truncation at the boundary of every single chunk. (php link)
+> The Cause: The driver natively expects null-terminators (\0) when calculating string buffer limits (SQL_C_CHAR / SQL_C_WCHAR). When configured for strict binary arrays (SQL_C_BINARY), it incorrectly tries to adjust the buffer size pointer as if a null-terminator was injected, discarding the final payload byte of each block. (mysql bug link)
+> The Fix: If you cannot update the driver, bypass piecewise SQLGetData loop mechanics by setting your target chunk sizes significantly higher than your maximum payload size, forcing the driver to complete the operations in a single fetch block. (php link)
+> [...]
+
+Links:
+- https://bugs.mysql.com/bug.php?id=34429 (similar but unrelated)
+- https://bugs.php.net/bug.php?id=80783
+- https://bugs.php.net/bug.php?id=80460
+
+Fix: Add `no-get-c-binary` quirk to fetch data as hex-encoded `SQL_C_CHAR` instead.
+
+## Issue: SQLGetData of SQL_VARBINARY data with SQL_C_CHAR loses data
+
+The initial call to `SQLGetData` uses a 50-byte buffer. For a test fetching a 256-byte result, the first call reports the length as 512 and writes less than 50 bytes of hex-encoded data; the second call reports the (remaining) length as 412 (!). The data is garbled, but it appears not to write past the end of the buffer.
+
+Fix: Use a zero-length buffer for the first call. (Works with unixodbc, not tested on windows yet.)
+
+## Issue: SQLGetData of SQL_LONGVARBINARY data with SQL_C_CHAR does not hex-encode
+
+Fix: Don't apply quirk to longvarbinary case; fetching with `SQL_C_BINARY` seems to work in this case.
+
+# Old development notes
+
 ## Notes to self
 
 Fetching `DECIMAL/NUMERIC` fields works using `SQL_ARD_TYPE`.
