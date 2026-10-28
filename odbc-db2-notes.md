@@ -2,6 +2,10 @@ See summary at [[ODBC]].
 
 # Development notes
 
+DB2 uses some obsolete and non-standard typeids. They don't appear to overlap with anything else (?), so just added to list.
+
+# Old development notes
+
 ## Issue: decimal/numeric results don't work
 
 [This page](https://www.ibm.com/support/knowledgecenter/en/SSEPEK_12.0.0/odbc/src/tpc/db2z_funcsum.html) suggests
