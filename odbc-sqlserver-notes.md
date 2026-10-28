@@ -2,6 +2,11 @@ See summary at [[ODBC]].
 
 # Development notes
 
+FreeTDS driver suffers from truncation on long char/binary parameters.
+Sending as `SQL_LONGVAR{CHAR,BINARY}` seems to fix; requires quirks.
+
+# Old development notes
+
 ## Notes to self
 
 Fetching `NUMERIC/DECIMAL` fields works using `SQL_ARD_TYPE`
