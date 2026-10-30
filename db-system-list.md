@@ -62,3 +62,13 @@ Authentication:
 
 X Protocol:
 - https://mysqlserverteam.com/mysql-5-7-12-part-3-more-than-just-sql/
+
+How character and binary types are reported in the protocol, as parameters and as results:
+| Column type   | Param (until v5.7.x) | Params (v8.0+)      | Result              |
+|---------------|----------------------|---------------------|---------------------|
+| char(10)      | var-string (binary)  | var-string ()       | string ()           |
+| varchar(10)   | .                    | var-string ()       | var-string ()       |
+| text          | .                    | long-blob ()        | blob (blob)         |
+| binar(10)     | .                    | var-string (binary) | string (binary)     |
+| varbinary(10) | .                    | var-string (binary) | var-string (binary) |
+| blob          | .                    | long-blob (binary)  | blob (blob binary)  |
